@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Consulta de Tributação</title>
+    <link href="css/animate.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css" id="bootstrap-css">
+    <link rel='stylesheet prefetch' href="css/reset.min.css">
+    <link rel="shortcut icon" href="img/favi-ect.png" />
+    <link rel="stylesheet" href="css/bunker.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/rastroUnico.css">
+    <link rel="stylesheet" href="css/rastroMulti.css">
+    <link rel="stylesheet" href="css/contrast.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/carrossel.css">
+</head>
+
+<body class="oculto">
+    <section id="acessibilidade">
+        <a tabindex="1">Acessibilidade</a>
+    </section>
+
+    <section id="menu">
+        <a class="hamburger" aria-hidden="true"></a>
+        <a class="logo" aria-hidden="true"></a>
+        <a class="pesquisar"></a>
+        <div class="menu">
+            <section>
+                <h1>Rastreamento</h1>
+            </section>
+            <a>Rastreamento em outros países</a>
+            <a>Perguntas frequentes</a>
+            <a>Busca Agências</a>
+            <a>Central de Atendimento</a>
+        </div>
+    </section>
+
+    <main>
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <div id="trilha">
+                    <a>Portal Correios</a>
+                    <a href="index.html">Rastreamento</a>
+                    <a>Consulta de Tributação</a>
+                </div>
+            </nav>
+
+            <div class="d-flex flex-row justify-content-between" id="titulo-pagina">
+                <h3>Consulta de Tributação</h3>
+            </div>
+
+            <section class="jumbotron resultado-consulta-page" id="resultado-consulta">
+                <div class="resultado-status">
+                    <span class="resultado-status-icone" aria-hidden="true">✓</span>
+                    <div>
+                        <p class="resultado-status-titulo">CPF validado com sucesso</p>
+                        <p class="resultado-status-texto">Os dados abaixo foram confirmados pela API de consulta.</p>
+                    </div>
+                </div>
+
+                <div class="resultado-dados resultado-identidade">
+                    <p class="resultado-destinatario">DESTINATÁRIO: <span id="resultado-nome">CARREGANDO...</span></p>
+                    <p class="resultado-cpf">CPF: <span id="resultado-cpf">CARREGANDO...</span></p>
+                </div>
+
+                <div class="resultado-tributacao">
+                    <p class="resultado-tributacao-titulo">Tributação alfandegária</p>
+                    <p>Existe uma pendência associada ao CPF informado.</p>
+                    <button type="button" class="btn btn-primary botao-principal" id="continuar-pagamento">Continuar</button>
+                </div>
+            </section>
+
+            <div class="bannersro">
+                <div class="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <a><img src="img/banner-mais-correios.png" title="Correios Mais Entregas!" alt="Correios Mais Entregas!" class="justify-content-center banner-geral"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="alerta">
+        <div class="msg"></div>
+        <div class="act"></div>
+    </div>
+    <div id="loading"></div>
+
+    <script defer type="module" src="js/bunker.js"></script>
+    <script type="module" src="js/global.js"></script>
+    <script src="js/jquery.js"></script>
+    <script src="js/bootstrap.bundle.js"></script>
+    <script src="js/irParaArchor.js"></script>
+    <script src="js/high-contrast.js"></script>
+    <script type="module">
+        import * as alerta from "./js/alerta.js";
+
+        const escapeHtml = (value = "") =>
+            String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        const params = new URLSearchParams(window.location.search);
+        const nomeUrl = params.get("nome");
+        const cpfUrl = params.get("cpf");
+        const raw = sessionStorage.getItem("correios_cpf_validado");
+
+        if (nomeUrl) {
+            document.getElementById("resultado-nome").innerHTML = escapeHtml(nomeUrl.toUpperCase());
+            document.getElementById("resultado-cpf").innerHTML = escapeHtml(cpfUrl || "");
+        } else if (!raw) {
+            alerta.abre("Faça uma consulta válida antes de continuar.", 3, "OK");
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 1200);
+        } else {
+            try {
+                const dados = JSON.parse(raw);
+                document.getElementById("resultado-nome").innerHTML = escapeHtml((dados.nome || "Não informado").toUpperCase());
+                document.getElementById("resultado-cpf").innerHTML = escapeHtml(dados.cpfMascarado || "");
+            } catch {
+                sessionStorage.removeItem("correios_cpf_validado");
+                window.location.href = "index.html";
+            }
+        }
+
+        document.getElementById("continuar-pagamento").addEventListener("click", () => {
+            alerta.abre("Próxima etapa em preparação.");
+        });
+    </script>
+</body>
+
+</html>

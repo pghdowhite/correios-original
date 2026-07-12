@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulação educacional de tributação</title>
+  <style>
+    :root { --blue: #075985; --accent: #3157df; --border: #d5d5d5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--blue); font-family: Arial, sans-serif; }
+    .page { width: min(100% - 32px, 640px); margin: 0 auto; padding: 28px 0 32px; }
+    .notice { border: 2px solid #d97706; color: #92400e; background: #fff7ed; padding: 10px 12px; text-align: center; font-weight: 700; font-size: 13px; }
+    .brand { text-align: center; margin: 34px 0 42px; }
+    .brand-mark { display: inline-block; border: 3px solid var(--blue); padding: 10px 18px; font-size: clamp(24px, 7vw, 42px); font-weight: 800; letter-spacing: 0; }
+    .identity { text-align: center; margin: 0 0 24px; font-size: 13px; text-transform: uppercase; font-weight: 700; }
+    .identity p { margin: 7px 0; }
+    .identity small { font-size: 11px; font-weight: 400; text-transform: none; }
+    .panel { border: 1px solid var(--border); border-radius: 15px; overflow: hidden; box-shadow: 0 2px 5px #00000012; margin-bottom: 18px; }
+    .panel::before { content: ""; display: block; height: 16px; background: var(--accent); }
+    .values { padding: 27px 34px 31px; font-size: clamp(18px, 4vw, 25px); line-height: 1.45; font-weight: 700; }
+    .values p { margin: 0 0 17px; }
+    .values p:last-child { margin: 0; }
+    .total { padding-top: 8px; }
+    .pix { display: flex; align-items: center; gap: 22px; padding: 27px 34px; font-size: clamp(18px, 4vw, 25px); font-weight: 700; }
+    .pix-icon { width: 58px; height: 58px; border-radius: 14px; background: #14b8a6; color: white; display: grid; place-items: center; font-size: 32px; }
+    .fake-button { display: block; width: min(100%, 550px); margin: 300px auto 0; border: 0; border-radius: 7px; padding: 15px; background: #9ca3af; color: white; font-size: 22px; cursor: not-allowed; }
+    @media (max-width: 430px) { .page { width: min(100% - 24px, 640px); } .values, .pix { padding-left: 22px; padding-right: 22px; } .fake-button { margin-top: 180px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="notice">SIMULAÇÃO EDUCACIONAL · SEM VALIDADE PARA PAGAMENTO</div>
+    <header class="brand"><div class="brand-mark">ENTREGA</div></header>
+    <section class="identity" aria-label="Dados fictícios do destinatário">
+      <p>DESTINATÁRIO: MARIA EXEMPLO DA SILVA</p>
+      <p>CPF: 000.000.***-00</p>
+      <small>Dados fictícios para demonstração em sala de aula</small>
+    </section>
+    <section class="panel values" aria-label="Valores simulados">
+      <p>Imposto de importação: R$ 19,75</p>
+      <p>ICMS: R$ 17,80</p>
+      <p>Despacho postal: R$ 0,00</p>
+      <p>Multa: R$ 0,00</p>
+      <p>Valor Complementar: R$ 0,00</p>
+      <p class="total">Valor Total: R$ 37,55</p>
+    </section>
+    <section class="panel pix" aria-label="Método de demonstração">
+      <div class="pix-icon" aria-hidden="true">◇</div>
+      <span>Pagamento via PIX (apenas demonstração)</span>
+    </section>
+    <button class="fake-button" type="button" disabled>GERAR PIX</button>
+  </main>
+</body>
+</html>
